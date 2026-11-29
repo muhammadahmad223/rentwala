@@ -25,10 +25,15 @@ Route::middleware('auth')->group(function () {
         Route::post('/rooms/{space}/assign', [AppController::class, 'assign']);
         Route::post('/people/{id}/leave', [AppController::class, 'leave']);
         Route::get('/payments', [AppController::class, 'payments']);
+        Route::get('/payments/create', [AppController::class, 'paymentForm'])->name('payments.create');
         Route::get('/payments/export/excel', [AppController::class, 'exportPaymentsExcel'])->name('payments.export.excel');
         Route::get('/payments/export/pdf', [AppController::class, 'exportPaymentsPdf'])->name('payments.export.pdf');
         Route::post('/payments', [AppController::class, 'payStore']);
         Route::get('/settings', [AppController::class, 'settings']);
+        Route::get('/settings/personal', [AppController::class, 'settingsPersonal']);
+        Route::get('/settings/spaces', [AppController::class, 'settingsSpaces']);
+        Route::get('/settings/spaces/create', [AppController::class, 'spaceCreateForm']);
+        Route::get('/settings/spaces/{space}/edit', [AppController::class, 'spaceEditForm']);
         Route::post('/settings', [AppController::class, 'settingsSave']);
         Route::post('/spaces', [AppController::class, 'spaceStore']);
         Route::put('/spaces/{id}', [AppController::class, 'spaceUpdate']);

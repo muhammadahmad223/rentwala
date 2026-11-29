@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Contracts\View\View;
 use App\Models\Occupant;
 use App\Models\Payment;
 use App\Models\Space;
+use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -114,15 +115,22 @@ class AppController extends Controller
     public function payments(Request $r): View
     {
         $filters = $this->paymentFilters($r);
+
+        return view('payments', [
+            'history' => $this->paymentHistoryQuery($filters)->paginate(20)->withQueryString(),
+            'filters' => $filters,
+        ]);
+    }
+
+    public function paymentForm(Request $r): View
+    {
         $month = now()->startOfMonth();
         $paid = Payment::whereDate('for_month', $month)->get()->groupBy('occupant_id')->map->sum('amount');
         $people = Occupant::with('space')->where('status', 'active')->orderBy('name')->get()
             ->each(fn ($o) => $o->owes = max(0, $o->rent - ($paid[$o->id] ?? 0)));
 
-        return view('payments', [
+        return view('payment-create', [
             'people' => $people, 'pick' => $people->firstWhere('id', (int) $r->query('occupant')),
-            'history' => $this->paymentHistoryQuery($filters)->paginate(20)->withQueryString(),
-            'filters' => $filters,
         ]);
     }
 
@@ -222,10 +230,35 @@ class AppController extends Controller
     /* ---------- settings ---------- */
     public function settings()
     {
-        return view('settings', ['u' => auth()->user(), 'spaces' => Space::withCount(['occupants as used' => $this->active()])->get()]);
+        return view('settings', ['u' => auth()->user()]);
     }
 
-    public function settingsSave(Request $r)
+    public function settingsPersonal(): View
+    {
+        return view('settings-personal', ['u' => auth()->user()]);
+    }
+
+    public function settingsSpaces(): View
+    {
+        return view('settings-spaces', [
+            'u' => auth()->user(),
+            'spaces' => Space::withCount(['occupants as used' => $this->active()])->latest('id')->get(),
+        ]);
+    }
+
+    public function spaceCreateForm(): View
+    {
+        return view('space-create', ['u' => auth()->user()]);
+    }
+
+    public function spaceEditForm(Space $space): View
+    {
+        $space->loadCount(['occupants as used' => $this->active()]);
+
+        return view('space-edit', ['u' => auth()->user(), 'space' => $space]);
+    }
+
+    public function settingsSave(Request $r): RedirectResponse
     {
         $data = $r->validate([
             'business_name' => ['required', 'string', 'max:80'],
@@ -248,16 +281,16 @@ class AppController extends Controller
         return back()->with('ok', 'Saved.');
     }
 
-    public function spaceStore(Request $r)
+    public function spaceStore(Request $r): RedirectResponse
     {
         $d = $r->validate(['name' => 'required|max:60', 'beds' => 'nullable|integer|min:1|max:50', 'rent' => 'required|integer|min:0']);
         $d['beds'] = auth()->user()->business_type === 'hostel' ? ($d['beds'] ?? 1) : 1;
         Space::create($d);
 
-        return back()->with('ok', 'Added.');
+        return redirect('/settings/spaces')->with('ok', 'Added.');
     }
 
-    public function spaceUpdate(Request $r, $id)
+    public function spaceUpdate(Request $r, int $id): RedirectResponse
     {
         $s = Space::findOrFail($id);
         $d = $r->validate(['name' => 'required|max:60', 'beds' => 'nullable|integer|min:1|max:50', 'rent' => 'required|integer|min:0']);
@@ -268,10 +301,10 @@ class AppController extends Controller
         }
         $s->update($d);
 
-        return back()->with('ok', 'Saved.');
+        return redirect('/settings/spaces')->with('ok', 'Saved.');
     }
 
-    public function spaceDelete($id)
+    public function spaceDelete(int $id): RedirectResponse
     {
         $s = Space::findOrFail($id);
         if ($s->occupants()->where('status', 'active')->exists()) {
@@ -279,6 +312,6 @@ class AppController extends Controller
         }
         $s->delete();
 
-        return back()->with('ok', 'Deleted.');
+        return redirect('/settings/spaces')->with('ok', 'Deleted.');
     }
 }
