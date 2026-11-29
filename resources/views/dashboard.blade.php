@@ -77,7 +77,7 @@
 @forelse($pending as $o)
 <article class="pending-card">
     <div><div class="person-name">{{ $o->name }}</div><div class="person-meta">{{ $o->space->name }} &middot; {{ $o->phone }}</div><div class="person-due">@if($o->late){{ $o->late }} days late @else Due on day {{ $o->due_day }}@endif</div></div>
-    <div class="pending-side"><div class="pending-amount">Rs {{ number_format($o->owes) }}</div><div class="pending-actions"><a class="btn btn-brand" href="/payments?occupant={{ $o->id }}"><i class="bi bi-cash-coin"></i> Pay</a><a class="btn btn-outline-success" target="_blank" href="{{ $o->wa }}"><i class="bi bi-whatsapp"></i> Remind</a></div></div>
+    <div class="pending-side"><div class="pending-amount">Rs {{ number_format($o->owes) }}</div><div class="pending-actions"><a class="btn btn-brand" href="/payments/create?occupant={{ $o->id }}"><i class="bi bi-cash-coin"></i> Pay</a><a class="btn btn-outline-success" target="_blank" href="{{ $o->wa }}"><i class="bi bi-whatsapp"></i> Remind</a></div></div>
 </article>
 @empty
 <div class="empty-state">{{ $used ? 'Everyone has paid. Well done.' : 'No one is living here yet. Open '.$u->word('spaces').' and add the first person.' }}</div>
