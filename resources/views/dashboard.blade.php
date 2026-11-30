@@ -59,7 +59,7 @@
 <header class="dash-head">
     <div>
         <div class="dash-eyebrow">RentWala dashboard</div>
-        <h1 class="dash-title">Welcome back{{ $u->business_name ? ', '.$u->business_name : '' }}</h1>
+        <h1 class="dash-title">Welcome Back{{ $u->business_name ? ', '.$u->business_name : '' }}</h1>
         <p class="dash-subtitle">Here is your rental overview.</p>
     </div>
     <span class="dash-month"><i class="bi bi-calendar3 me-1"></i>{{ $month->format('F') }}</span>
