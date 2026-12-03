@@ -4,6 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#10343a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="RentWala">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <script src="/pwa.js" defer></script>
+    <meta name="theme-color" content="#10343a">
     <title>{{ $mode === 'login' ? 'Log in' : 'Create your account' }} · RentWala</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -15,6 +23,10 @@
         .brand-mark{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin:0 auto 12px;background:#d5f0e6;color:#0b6e6e;font-size:1.55rem;font-weight:800}
         .brand h1{font-size:1.55rem;font-weight:800;letter-spacing:-.04em;margin:0}
         .brand p{color:#d4e6e5;margin:.35rem 0 0;font-size:.95rem}
+        .pwa-install-button{min-height:44px;margin-top:12px;padding:9px 14px;border:1px solid #ffffff70;border-radius:999px;background:#ffffff12;color:#fff;font:inherit;font-size:.9rem;font-weight:650;cursor:pointer}
+        .pwa-install-button:hover{background:#ffffff22}
+        .pwa-install-button[hidden],.pwa-install-help[hidden]{display:none!important}
+        .pwa-install-help{max-width:340px;margin:9px auto 0;color:#d4e6e5;font-size:.82rem;line-height:1.45}
         .auth-card{background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 24px 70px #061e2266}
         .auth-card h2{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;margin:0}
         .subhead{color:var(--muted);margin:.35rem 0 20px;font-size:.94rem}
@@ -36,6 +48,8 @@
         <div class="brand-mark" aria-hidden="true">R</div>
         <h1>RentWala</h1>
         <p>Kiraya ka hisaab, ek jagah.</p>
+        <button class="pwa-install-button" id="pwa-install-button" type="button" hidden aria-expanded="false"><span data-pwa-install-label>Install RentWala</span></button>
+        <p class="pwa-install-help" id="pwa-install-help" hidden>In Safari, tap Share, then choose “Add to Home Screen”.</p>
     </header>
     <section class="auth-card" aria-labelledby="form-title">
         <h2 id="form-title">{{ $mode === 'login' ? 'Welcome back' : 'Get started' }}</h2>

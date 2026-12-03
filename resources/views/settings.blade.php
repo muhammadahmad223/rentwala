@@ -14,6 +14,10 @@
     .settings-ui .category-name{display:block;font-size:.82rem;font-weight:800;overflow-wrap:anywhere}
     .settings-ui .category-help{display:block;color:var(--settings-muted);font-size:.68rem;margin-top:.12rem;overflow-wrap:anywhere}
     .settings-ui .category-arrow{color:#8a9b9e;flex:none}
+    .settings-ui .pwa-install-option{margin-top:.15rem}
+    .settings-ui .pwa-install-button{width:100%;text-align:left;font:inherit;cursor:pointer}
+    .settings-ui .pwa-install-button[hidden],.settings-ui .pwa-install-help[hidden]{display:none!important}
+    .settings-ui .pwa-install-help{color:var(--settings-muted);font-size:.75rem;line-height:1.45;margin:.5rem .2rem 0}
     .settings-ui .settings-section{scroll-margin-top:1rem;margin-top:1.2rem}
     .settings-ui .section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.65rem}
     .settings-ui .section-title{font-size:1rem;font-weight:800;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}
@@ -37,6 +41,15 @@
         <a class="category-link" href="/settings/spaces"><span class="category-icon"><i class="bi bi-buildings" aria-hidden="true"></i></span><span class="category-copy"><span class="category-name">{{ ucfirst($u->word('spaces')) }}</span><span class="category-help">Add or update a {{ strtolower($u->word('space')) }}</span></span><i class="bi bi-chevron-right category-arrow" aria-hidden="true"></i></a>
         <a class="category-link" href="/payments"><span class="category-icon"><i class="bi bi-wallet2" aria-hidden="true"></i></span><span class="category-copy"><span class="category-name">Payment records</span><span class="category-help">Search, filter, and export payments</span></span><i class="bi bi-chevron-right category-arrow" aria-hidden="true"></i></a>
     </nav>
+
+    <div class="pwa-install-option">
+        <button class="category-link pwa-install-button" id="pwa-install-button" type="button" hidden aria-expanded="false">
+            <span class="category-icon"><i class="bi bi-download" aria-hidden="true"></i></span>
+            <span class="category-copy"><span class="category-name" data-pwa-install-label>Install RentWala</span><span class="category-help">Use RentWala from your home screen</span></span>
+            <i class="bi bi-chevron-right category-arrow" aria-hidden="true"></i>
+        </button>
+        <p class="pwa-install-help" id="pwa-install-help" hidden>In Safari, tap Share, then choose “Add to Home Screen”.</p>
+    </div>
 
 </div>
 @endsection
